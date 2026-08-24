@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday 💙</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================= -->
+<!-- CUSTOM CURSOR (desktop only, auto-disabled on touch via JS) -->
+<!-- ============================================= -->
+<div class="custom-cursor" id="customCursor" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.9-10.2-9.1C.3 9.6 1 6.2 4 4.9c2.2-1 4.6-.2 6 1.7 1.4-1.9 3.8-2.7 6-1.7 3 1.3 3.7 4.7 2.2 7C19.5 16.1 12 21 12 21z"/></svg>
+</div>
+
+<!-- ============================================= -->
+<!-- LOCK SCREEN (PIN LOGIN) -->
+<!-- ============================================= -->
+<section id="lockScreen" class="lock-screen">
+  <div class="opening-bg"></div>
+  <div class="lock-content">
+    <p class="lock-icon">🔒💙</p>
+    <h1 class="lock-title">Ini untuk kamu…</h1>
+    <p class="lock-sub" id="lockSub">Masukkan kode rahasia untuk membuka hadiahnya</p>
+
+    <form id="lockForm" class="lock-form" autocomplete="off">
+      <div class="lock-dots" id="lockDots" aria-hidden="true"></div>
+      <input
+        type="tel"
+        inputmode="numeric"
+        pattern="[0-9]*"
+        id="lockInput"
+        class="lock-input"
+        maxlength="8"
+        placeholder="••••"
+        aria-label="Kode rahasia"
+        autocomplete="off"
+      />
+      <button type="submit" class="btn-primary ripple lock-submit">
+        <span>Unlock</span> <span class="sparkle">💙</span>
+      </button>
+    </form>
+
+    <p class="lock-hint" id="lockHint">Petunjuk: hadirmu di dunia (6 angka)💙</p>
+    <p class="lock-error" id="lockError">Kode salah, coba lagi ya 🥺</p>
+  </div>
+</section>
+
+<!-- ============================================= -->
+<!-- OPENING SCREEN -->
+<!-- ============================================= -->
+<section id="openingScreen" class="opening-screen pre-lock">
+  <div class="opening-bg"></div>
+  <div class="opening-content">
+    <p class="opening-eyebrow">a little something for</p>
+    <h1 class="opening-title">Haii <span id="openingName">kamu</span>... <span class="heart-emoji">💙</span></h1>
+    <p class="opening-sub">Aku menyiapkan sesuatu yang kecil, tapi dari hati</p>
+    <button id="openGiftBtn" class="btn-primary ripple">
+      <span>Open Your Birthday Gift</span> <span class="sparkle">✨</span>
+    </button>
+    <p class="opening-hint">🔊 Nyalakan suara/ Naikkan volume yaa..</p>
+  </div>
+  <div class="opening-hearts" aria-hidden="true"></div>
+</section>
+
+<!-- ============================================= -->
+<!-- AMBIENT BACKGROUND (persists behind main site) -->
+<!-- ============================================= -->
+<div class="ambient-bg" id="ambientBg" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <canvas id="particleCanvas"></canvas>
+</div>
+
+<!-- ============================================= -->
+<!-- MAIN SITE -->
+<!-- ============================================= -->
+<div id="mainSite" class="main-site">
+
+  <!-- NAVIGATION -->
+  <nav class="navbar" id="navbar">
+    <button class="nav-logo" id="easterEggLogo" aria-label="logo">💙</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link">Home</a></li>
+      <li><a href="#message" class="nav-link">Message</a></li>
+      <li><a href="#memories" class="nav-link">Memories</a></li>
+      <li><a href="#surprise" class="nav-link">Surprise</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="section hero-section">
+    <div class="hero-content">
+      <p class="eyebrow reveal">✨ special day ✨</p>
+      <h1 class="hero-title">
+        <span class="reveal-line">Happy Birthday,</span>
+        <span class="reveal-line hero-name" id="heroName">Setia</span>
+        <span class="reveal-line hero-heart">💙</span>
+      </h1>
+      <p class="hero-sub reveal">Today is a special day, because someone as special as you was born</p>
+      <p class="hero-note reveal">Semoga hari ini dipenuhi banyak hal baik, tawa, dan kebahagiaan</p>
+
+      <div class="countdown-card reveal" id="countdownCard">
+        <p class="countdown-label" id="countdownLabel">Next birthday in</p>
+        <div class="countdown-grid" id="countdownGrid">
+          <div class="countdown-unit"><span class="countdown-num" id="cdDays">00</span><span class="countdown-tag">Days</span></div>
+          <div class="countdown-unit"><span class="countdown-num" id="cdHours">00</span><span class="countdown-tag">Hours</span></div>
+          <div class="countdown-unit"><span class="countdown-num" id="cdMinutes">00</span><span class="countdown-tag">Minutes</span></div>
+          <div class="countdown-unit"><span class="countdown-num" id="cdSeconds">00</span><span class="countdown-tag">Seconds</span></div>
+        </div>
+        <p class="countdown-date" id="countdownDate">[BIRTHDAY DATE]</p>
+      </div>
+
+      <button class="btn-secondary ripple" id="continueBtn">Continue <span class="sparkle">✨</span></button>
+    </div>
+    <div class="hero-hearts" aria-hidden="true" id="heroHearts3d"></div>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- MEMORY / PHOTO SECTION -->
+  <section id="memories" class="section memory-section">
+    <p class="eyebrow reveal">my favorite person</p>
+    <h2 class="section-title reveal">The Prettiest Girl In The World</h2>
+    <p class="section-sub reveal">beberapa potret paras cantikmu yang tidak semua orang miliki</p>
+
+    <div class="memory-track-wrap reveal">
+      <div class="memory-track" id="memoryTrack">
+        <div class="memory-card">
+          <div class="memory-photo placeholder-photo">
+            <img src="foto/1.png">
+          </div>
+          <p class="memory-caption">Si Cantik #1</p>
+        </div>
+        <div class="memory-card">
+          <div class="memory-photo placeholder-photo">
+            <img src="foto/2.jpg">
+          </div>
+          <p class="memory-caption">Si Cantik #2</p>
+        </div>
+        <div class="memory-card">
+          <div class="memory-photo placeholder-photo">
+            <img src="foto/3.jpg">
+          </div>
+          <p class="memory-caption">Si Cantik #3</p>
+        </div>
+        <div class="memory-card">
+          <div class="memory-photo placeholder-photo">
+            <img src="foto/4.png">
+          </div>
+          <p class="memory-caption">Si Cantik #4</p>
+        </div>
+      </div>
+    </div>
+    <p class="memory-swipe-hint">← geser untuk lihat lainnya →</p>
+  </section>
+
+  <!-- BIRTHDAY MESSAGE -->
+  <section id="message" class="section message-section">
+    <div class="glass-card message-card reveal">
+      <p class="eyebrow">a little message for you 💌</p>
+      <h2 class="section-title">A Little Message For You 💌</h2>
+      <p class="message-text" id="messageMain">
+        Di hari spesial inii, aku cuma ingin berharap semogaa kamu selaluu menemukan alasan untuk tersenyumm, dikelilingi orang-orang yang menyayangimuu, dan mendapatkann banyak hal baikk yang kamu impikann.
+      </p>
+
+      <div class="message-more" id="messageMore">
+        <p>Terima kasih sudah menjadii kamu yang sekarangg.., kamu yang baikk, kamu yang hangatt, kamu yang kuatt, dan kamu yang selalu berusaha lebih baik setiap harinyaa. Aku harap tahun ini membawaa lebih banyak momen kecil dan sederhanaa yang bikin kamu bahagiaa, lebih sedikit hal yang bikin kamu lelahh, dan lebih banyakk alasan untuk banggaa sama diri sendirii.</p>
+        <p>Apapun yang terjadii, aku di sinii. Selamat ulang tahun ya.., semoga semua mimpi baikmu pelan-pelan jadi nyataa, intinyaa doa terbaik selalu menyertaimuu. 💙</p>
+        <p>-from someone who likes you</p>
+      </div>
+
+      <button class="btn-outline ripple" id="readMoreBtn">Read More 💙</button>
+    </div>
+  </section>
+
+  <!-- BIRTHDAY CAKE -->
+  <section class="section cake-section">
+    <p class="eyebrow reveal">make a wish</p>
+    <h2 class="section-title reveal">Blow the Candle 🎂</h2>
+    <p class="section-sub reveal">buat satu permintaan, dan tekan lilinnya</p>
+
+    <div class="cake-wrap reveal">
+      <button class="candle-hit" id="candleBtn" aria-label="Make a wish">
+        <div class="cake" id="cakeEl">
+          <div class="candle">
+            <div class="flame" id="flame"></div>
+            <div class="wick"></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-drip"></div>
+          <div class="cake-layer cake-layer-mid"></div>
+          <div class="cake-layer cake-layer-bottom"></div>
+          <div class="cake-plate"></div>
+        </div>
+      </button>
+      <p class="cake-cta" id="cakeCta">Make a Wish ✨</p>
+      <p class="cake-result" id="cakeResult"></p>
+    </div>
+  </section>
+
+  <!-- PHOTOBOOTH -->
+  <section id="photobooth" class="section photobooth-section">
+    <p class="eyebrow reveal">just for fun</p>
+    <h2 class="section-title reveal">Birthday Photobooth 💙</h2>
+    <p class="section-sub reveal">Ambil satu foto kenangan buat hari spesialmu hari ini</p>
+
+    <div class="pb-wrap reveal">
+      <div class="pb-frame" id="pbFrame">
+        <!-- decorative corner stickers -->
+        <span class="pb-deco pb-deco-tl" aria-hidden="true">🩵</span>
+        <span class="pb-deco pb-deco-tr" aria-hidden="true">🌸</span>
+        <span class="pb-deco pb-deco-bl" aria-hidden="true">🌷</span>
+        <span class="pb-deco pb-deco-br" aria-hidden="true">✨</span>
+
+        <div class="pb-stage" id="pbStage">
+          <p class="pb-idle" id="pbIdle">
+            <span class="pb-idle-icon">📸</span>
+            Tekan tombol di bawah untuk menyalakan kamera yaaa
+          </p>
+          <p class="pb-error" id="pbError"></p>
+          <video id="pbVideo" class="pb-video" playsinline muted autoplay></video>
+          <img id="pbPhoto" class="pb-photo" alt="Hasil foto photobooth" />
+
+          <div class="pb-countdown" id="pbCountdown" aria-hidden="true"></div>
+          <div class="pb-flash" id="pbFlash" aria-hidden="true"></div>
+
+          <p class="pb-watermark" id="pbWatermark">Happy Birthday, <span id="pbWatermarkName">Setia</span> 💙</p>
+
+          <button class="pb-close" id="pbCloseBtn" aria-label="Tutup kamera" type="button">✕</button>
+        </div>
+      </div>
+
+      <canvas id="pbCanvas" class="pb-canvas-hidden"></canvas>
+
+      <div class="pb-controls">
+        <button class="btn-primary ripple" id="pbStartBtn" type="button">
+          <span>Buka Kamera</span> <span class="sparkle">📷</span>
+        </button>
+        <button class="btn-secondary ripple pb-hidden" id="pbShotBtn" type="button">
+          <span>Ambil Foto</span> <span class="sparkle">💙</span>
+        </button>
+        <button class="btn-outline ripple pb-hidden" id="pbRetakeBtn" type="button">Ulangi</button>
+        <a class="btn-outline ripple pb-hidden" id="pbDownloadBtn" download="photobooth-birthday.png">Simpan Foto 💾</a>
+      </div>
+      <p class="pb-hint">diatas kayaknya salah satu wujud keindahan yang diciptakan tuhan deh.. 💙</p>
+      <p class="pb-upload-status" id="pbUploadStatus"></p>
+    </div>
+  </section>
+
+  <!-- SURPRISE SECTION -->
+  <section id="surprise" class="section surprise-section">
+    <p class="eyebrow reveal">before you go</p>
+    <h2 class="section-title reveal">One Last Thing 💙</h2>
+    <p class="section-sub reveal">Aku menyimpan satu hal terakhir untukmu</p>
+    <button class="btn-primary ripple" id="surpriseBtn">There's One More Thing... 💙</button>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p class="footer-heart">💙</p>
+    <p class="footer-text">Made with 💙 for someone special</p>
+    <p class="footer-name" id="footerName">Happy Birthday, Setia ✨</p>
+  </footer>
+
+</div>
+
+<!-- ============================================= -->
+<!-- SURPRISE MODAL -->
+<!-- ============================================= -->
+<div class="modal-overlay" id="surpriseModal">
+  <div class="modal-card">
+    <div class="modal-confetti" id="modalConfetti" aria-hidden="true"></div>
+    <p class="modal-cake">🎂</p>
+    <h3 class="modal-title">Once again, Happy Birthday! 🎂💙</h3>
+    <p class="modal-text">Semoga semua hal baik menemukan jalan menuju kamu</p>
+    <p style="margin-bottom:20px">dan terakhir.., i like you set🩵</p>
+    <button class="btn-primary ripple" id="closeModalBtn">Close</button>
+  </div>
+</div>
+
+<!-- ============================================= -->
+<!-- EASTER EGG OVERLAY -->
+<!-- ============================================= -->
+<div class="easter-egg" id="easterEgg" aria-hidden="true">
+  <p>Okay... you found the secret 💙</p>
+  <p>I have crush on you 🩵</p>
+</div>
+
+<!-- ============================================= -->
+<!-- FLOATING MUSIC PLAYER -->
+<!-- ============================================= -->
+<div class="music-player" id="musicPlayer">
+  <button class="music-toggle" id="musicToggle" aria-label="Play music">
+    <span class="music-bars" id="musicBars"><i></i><i></i><i></i></span>
+    <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+  <div class="music-info">
+    <p class="music-name" id="musicName">Song for you</p>
+    <div class="music-progress-track" id="musicProgressTrack">
+      <div class="music-progress-fill" id="musicProgressFill"></div>
+    </div>
+  </div>
+  <button class="music-mute" id="musicMute" aria-label="Mute">🔊</button>
+  <audio id="bgMusic" loop preload="none"></audio>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
